@@ -5,7 +5,7 @@
 ![motores](https://img.shields.io/badge/motores-3-2a78d6)
 ![testes](https://img.shields.io/badge/testes%20pytest-62-0a8a0a)
 ![versão](https://img.shields.io/badge/vers%C3%A3o-v3.0.0-4a5563)
-![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+![license](https://img.shields.io/badge/license-MIT-4a5563)
 
 Três motores quantitativos de risco/provisão financeira, evoluindo do mesmo núcleo de engenharia para domínios regulatórios diferentes.
 
@@ -381,4 +381,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor.
+MIT — ver [LICENSE](LICENSE).
