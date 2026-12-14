@@ -162,8 +162,10 @@ Fluxo comum aos três motores:
 5. validação estatística, backtesting e stress testing;
 6. governança: audit trail, premissas registradas, versionamento e relatórios em `reports/`.
 
-```text
-Dados → Modelagem → Monte Carlo (+ cópula) → VaR / CTE / ECL / RA → Validação → Relatórios
+```mermaid
+flowchart LR
+    a["Dados"] --> b["Modelagem"] --> c["Monte Carlo (+ cópula)"] --> d["VaR / CTE / ECL / RA"]
+    d --> e["Validação"] --> f["Relatórios"]
 ```
 
 O passo a passo detalhado de cada motor está no README de cada pasta.
@@ -184,15 +186,18 @@ O passo a passo detalhado de cada motor está no README de cada pasta.
 
 ## 🧪 Desenvolvimento Experimental
 
-```text
-v1 IFRS 17 genérico (mar/abr 2026)
-   ↓
-v2 pivô para crédito IFRS 9 / CMN 4.966 + cópulas (set/2026)
-   ↓
-v3 metodologia real de previdência reconstruída com dados sintéticos (set/2026)
-   ↓
-v2.1 lifetime PD & forward-looking (set/2026)
+```mermaid
+flowchart TB
+    v1["v1 — IFRS 17 genérico"] --> v2["v2 — Crédito IFRS 9 / CMN 4.966"]
+    v2 --> v3["v3 — Previdência (sintético)"] --> v21["v2.1 — Lifetime PD"]
 ```
+
+| Versão | Data | Escopo |
+|---|---|---|
+| v1 | mar/abr 2026 | IFRS 17 genérico |
+| v2 | set/2026 | pivô para crédito IFRS 9 / CMN 4.966 + cópulas |
+| v3 | set/2026 | metodologia real de previdência reconstruída com dados sintéticos |
+| v2.1 | set/2026 | lifetime PD & forward-looking |
 
 Lacuna real endereçada: somar perdas assumindo independência entre inadimplências subestima o risco de cauda — a v2 passou a modelar correlação entre segmentos via cópula, técnica depois reaproveitada na v3.
 
@@ -226,15 +231,17 @@ Os resultados numéricos de cada motor são gerados por execução real e estão
 
 ## 🔭 Visão de Longo Prazo
 
-```text
-Três motores independentes (v1 · v2 · v3)
-   ↓
-Monitoramento contínuo automatizado e challengers (ex.: Random Survival Forest)
-   ↓
-ECL consumindo scores/model versions do RiskCredit (integração de portfólio)
-   ↓
-Dados reais multi-safra, se houver base pública adequada
+```mermaid
+flowchart TB
+    a["Três motores (v1 · v2 · v3)"] --> b["Monitoramento e challengers"]
+    b --> c["ECL com scores do RiskCredit"] --> d["Dados reais multi-safra"]
 ```
+
+| Etapa | Detalhe |
+|---|---|
+| Monitoramento | monitoramento contínuo automatizado e challengers (ex.: Random Survival Forest) |
+| Integração | ECL consumindo scores/model versions do RiskCredit (integração de portfólio) |
+| Dados reais | multi-safra, se houver base pública adequada |
 
 ---
 
