@@ -93,12 +93,16 @@ O que este repositório demonstra:
 
 Os três motores compartilham a mesma arquitetura de pipeline e são independentes entre si (cada um com `src/`, `tests/`, `notebooks/`, `config/`, `data/`, `reports/` e `requirements.txt` próprios):
 
-```text
-dados → modelagem → simulação → validação → governança
+```mermaid
+flowchart LR
+    D["dados"] --> M["modelagem"] --> S["simulação"] --> V["validação"] --> G["governança"]
+```
 
-v1 ifrs17-risk-adjustment ──(pivô de domínio)──▶ v2 credit-risk-ecl-engine
-        │                                               │
-        └──(referência metodológica)──▶ v3 pension-risk-adjustment-engine ◀──(cópulas)──┘
+```mermaid
+flowchart LR
+    V1["v1 ifrs17-risk-adjustment"] -->|pivô de domínio| V2["v2 credit-risk-ecl-engine"]
+    V1 -->|referência metodológica| V3["v3 pension-risk-adjustment-engine"]
+    V2 -->|cópulas| V3
 ```
 
 ### 🧩 Módulos / Versões
