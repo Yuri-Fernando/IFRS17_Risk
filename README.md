@@ -325,7 +325,7 @@ pytest tests/
 IFRS17_Risk/
 │
 ├── pension-risk-adjustment-engine/   v3 — AR multi-produto de previdência (IFRS 17)
-├── credit-risk-ecl-engine/           v2 — risco de crédito bancário (IFRS 9 / CMN 4.966)
+├── credit-risk-ecl-engine/           v2 — crédito (IFRS 9 / CMN 4.966)
 ├── ifrs17-risk-adjustment/           v1 — risco atuarial de seguros (IFRS 17)
 ├── main.ipynb                        notebook exploratório original da v1
 ├── resumo.md                         guia de estudo da v1
